@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Manager Mode 2K27 — Simulador de Futebol</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0a1230">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button id="btn-home" class="btn ghost hidden" data-act="menu">‹ Menu</button>
+      <h1 class="brand">Manager Mode <span class="k27">2K27</span></h1>
+      <button id="btn-lang" class="btn ghost small" data-act="cycle-lang" aria-label="Idioma">🌐 PT</button>
+    </header>
+
+    <main>
+      <!-- Menu principal -->
+      <section id="screen-menu" class="screen active"></section>
+
+      <!-- Modo Amistoso: escolha dos times -->
+      <section id="screen-friendly" class="screen"></section>
+
+      <!-- Partida ao vivo (usada por Amistoso e Carreira) -->
+      <section id="screen-match" class="screen">
+        <p id="match-title" class="match-title"></p>
+        <div class="scoreboard">
+          <div class="sb-team" id="sb-h"></div>
+          <div class="sb-mid">
+            <div class="sb-score"><span id="sc-h">0</span><i>:</i><span id="sc-a">0</span></div>
+            <div class="sb-clock" id="clock">0'</div>
+          </div>
+          <div class="sb-team right" id="sb-a"></div>
+        </div>
+
+        <div class="pitch-wrap">
+          <canvas id="pitch" width="900" height="540" aria-label="Campo de futebol com a partida em andamento"></canvas>
+          <div id="overlay" class="overlay hidden" aria-live="assertive"></div>
+        </div>
+
+        <div id="halftime" class="banner hidden">Intervalo. Ajuste a tática e toque em ▶ para começar o segundo tempo.</div>
+
+        <div class="controls">
+          <button class="btn ghost" id="btn-pause" data-act="m-pause" aria-label="Pausar ou continuar">⏸</button>
+          <div class="seg-group" id="speed-btns">
+            <button class="seg" data-act="m-speed" data-v="1">1x</button>
+            <button class="seg" data-act="m-speed" data-v="2">2x</button>
+            <button class="seg" data-act="m-speed" data-v="5">5x</button>
+            <button class="seg" data-act="m-speed" data-v="10">10x</button>
+          </div>
+          <button class="btn ghost" data-act="m-subs">🔁 Substituições</button>
+          <button class="btn ghost" id="btn-anim" data-act="m-anim">🎬 Animações: sim</button>
+          <button class="btn ghost" data-act="m-skip">Ir para o final</button>
+        </div>
+
+        <div id="match-tactics" class="tactics-live"></div>
+        <div id="subs-panel" class="subs-panel hidden"></div>
+
+        <div id="match-end" class="match-end hidden">
+          <p id="match-end-text"></p>
+          <button class="btn primary" data-act="match-continue">Continuar</button>
+        </div>
+
+        <div class="match-cols">
+          <ul class="feed" id="feed" aria-live="polite"></ul>
+          <div class="stats" id="mstats"></div>
+        </div>
+      </section>
+
+      <!-- Modo Editar -->
+      <section id="screen-online" class="screen"></section>
+
+      <section id="screen-edit" class="screen"></section>
+
+      <!-- Modo Carreira -->
+      <section id="screen-pcareer" class="screen"></section>
+
+      <section id="screen-career-new" class="screen"></section>
+      <section id="screen-career" class="screen"></section>
+      <section id="screen-season" class="screen"></section>
+    </main>
+
+    <input type="file" id="file-import" accept="application/json" class="hidden">
+    <input type="file" id="file-photo" accept="image/*" class="hidden">
+    <input type="file" id="file-photomap" accept="application/json" class="hidden">
+    <div id="toast" role="status"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
